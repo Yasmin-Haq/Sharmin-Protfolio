@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharmin Akter - Educator & Researcher</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+            --light-text: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-text);
+            overflow-x: hidden;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--dark-text) !important;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+        
+        .hero-image-wrapper {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+        }
+        
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            background: linear-gradient(45deg, #fff, rgba(255,255,255,0.5), #fff);
+            border-radius: 50%;
+            animation: rotateGlow 3s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes rotateGlow {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hero-profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1.4s ease;
+        }
+        
+        .btn-custom {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            border: none;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1.6s ease;
+        }
+        
+        .btn-primary-custom {
+            background: white;
+            color: var(--secondary-color);
+            margin-right: 15px;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .btn-outline-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline-custom:hover {
+            background: white;
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+        
+        .section-subtitle {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        
+        /* About Section */
+        .about-section {
+            background: var(--light-bg);
+        }
+        
+        .profile-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-text);
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+        }
+        
+        .info-item strong {
+            color: var(--primary-color);
+            min-width: 150px;
+            display: inline-block;
+        }
+        
+        /* Education Cards */
+        .education-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .education-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .education-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .education-institution {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .education-gpa {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        /* Skills Section */
+        .skills-section {
+            background: white;
+        }
+        
+        .skill-category {
+            margin-bottom: 40px;
+        }
+        
+        .skill-category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .skill-tag {
+            display: inline-block;
+            background: var(--light-bg);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin: 5px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .skill-tag:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* Achievements */
+        .achievement-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .achievement-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .contact-info {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .contact-detail {
+            opacity: 0.9;
+        }
+        
+        .form-control-custom {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .form-control-custom:focus {
+            background: white;
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-center;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .btn-custom {
+                padding: 12px 30px;
+                font-size: 1rem;
+                margin: 5px;
+            }
+            
+            .hero-image-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Sharmin Akter</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#achievements">Achievements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <h1 class="hero-title">Hello, I'm Sharmin Akter</h1>
+                    <h2 class="hero-subtitle">Dedicated Educator | Political Science Researcher</h2>
+                    <p class="hero-description">
+                        Passionate about inspiring students and fostering academic excellence through innovative teaching methods. 
+                        With expertise in Social Sciences, Business Studies, and Science education.
+                    </p>
+                    <div>
+                        <a href="#contact" class="btn btn-custom btn-primary-custom">Get In Touch</a>
+                        <a href="#education" class="btn btn-custom btn-outline-custom">View Credentials</a>
+                        <button onclick="downloadCV()" class="btn btn-custom btn-outline-custom">
+                            <i class="fas fa-download me-2"></i>Download CV
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-5 mt-5 mt-lg-0 text-center">
+                    <div class="hero-image-wrapper">
+                        <img src="https://i.postimg.cc/CLhYVTP4/picture.png" alt="Sharmin Akter" class="hero-profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Learn more about my background and expertise</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center">
+                    <img src="https://i.postimg.cc/CLhYVTP4/picture.png" alt="Sharmin Akter" class="profile-img">
+                </div>
+                <div class="col-lg-7">
+                    <p class="about-text mb-4">
+                        I am a dedicated and passionate educator with a Master's degree in Political Science and a strong 
+                        multidisciplinary academic background. My educational journey spans Science, Business Studies, and 
+                        Social Sciences, enabling me to teach a wide range of subjects effectively.
+                    </p>
+                    <p class="about-text mb-4">
+                        With a perfect GPA of 5.00 in SSC and consistent academic excellence throughout my educational career, 
+                        I bring both knowledge and a proven track record of success. I am committed to creating engaging, 
+                        inclusive learning environments that inspire students to reach their full potential.
+                    </p>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="info-item"><strong><i class="fas fa-user me-2"></i>Name:</strong> Sharmin Akter</div>
+                            <div class="info-item"><strong><i class="fas fa-birthday-cake me-2"></i>Date of Birth:</strong> 14/08/1996</div>
+                            <div class="info-item"><strong><i class="fas fa-map-marker-alt me-2"></i>Location:</strong> Kushtia, Bangladesh</div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-item"><strong><i class="fas fa-graduation-cap me-2"></i>Degree:</strong> Master's in Political Science</div>
+                            <div class="info-item"><strong><i class="fas fa-language me-2"></i>Languages:</strong> Bangla, English</div>
+                            <div class="info-item"><strong><i class="fas fa-chalkboard-teacher me-2"></i>Specialization:</strong> Multi-Subject Teaching</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Educational Background</h2>
+                <p class="section-subtitle">My academic journey and qualifications</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon"><i class="fas fa-university"></i></div>
+                        <h3 class="education-title">Master's in Political Science</h3>
+                        <p class="education-institution"><i class="fas fa-building me-2"></i>National University, Bangladesh</p>
+                        <p class="education-institution"><i class="fas fa-school me-2"></i>Kushtia Government College</p>
+                        <p class="education-institution"><i class="fas fa-calendar me-2"></i>2021-2022</p>
+                        <span class="education-gpa">CGPA: 3.22 out of 4.00</span>
+                        <p class="mt-3 text-muted">Specialized in Political Thought, Governance, Bangladesh Politics, and Security Studies</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon"><i class="fas fa-user-graduate"></i></div>
+                        <h3 class="education-title">Bachelor of Social Science</h3>
+                        <p class="education-institution"><i class="fas fa-building me-2"></i>National University, Bangladesh</p>
+                        <p class="education-institution"><i class="fas fa-school me-2"></i>Kushtia Government College</p>
+                        <p class="education-institution"><i class="fas fa-calendar me-2"></i>2017-2019</p>
+                        <span class="education-gpa">Progressive GPA: 2.96 → 3.07 → 3.14</span>
+                        <p class="mt-3 text-muted">Demonstrated consistent academic improvement throughout the program</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon"><i class="fas fa-book"></i></div>
+                        <h3 class="education-title">Higher Secondary Certificate (HSC)</h3>
+                        <p class="education-institution"><i class="fas fa-building me-2"></i>Board of Intermediate and Secondary Education, Jessore</p>
+                        <p class="education-institution"><i class="fas fa-school me-2"></i>Kushtia Government College</p>
+                        <p class="education-institution"><i class="fas fa-calendar me-2"></i>2013</p>
+                        <span class="education-gpa">GPA: 4.30 out of 5.00 | Business Studies</span>
+                        <p class="mt-3 text-muted">Subjects: Accounting, Economics, Business Principles, Statistics</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="education-card">
+                        <div class="education-icon"><i class="fas fa-award"></i></div>
+                        <h3 class="education-title">Secondary School Certificate (SSC)</h3>
+                        <p class="education-institution"><i class="fas fa-building me-2"></i>Board of Intermediate and Secondary Education, Jessore</p>
+                        <p class="education-institution"><i class="fas fa-school me-2"></i>Kushtia Govt. Secondary Girls' School</p>
+                        <p class="education-institution"><i class="fas fa-calendar me-2"></i>2011</p>
+                        <span class="education-gpa">Perfect GPA: 5.00 out of 5.00 | Science</span>
+                        <p class="mt-3 text-muted">Golden GPA - Excellence in all Science and core subjects</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Teaching Skills & Expertise</h2>
+                <p class="section-subtitle">Subjects and competencies I bring to the classroom</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-category">
+                        <h4 class="skill-category-title"><i class="fas fa-chalkboard me-2"></i>Subjects I Can Teach</h4>
+                        <div>
+                            <span class="skill-tag">Social Science</span>
+                            <span class="skill-tag">Political Science</span>
+                            <span class="skill-tag">Business Studies</span>
+                            <span class="skill-tag">Accounting</span>
+                            <span class="skill-tag">Economics</span>
+                            <span class="skill-tag">Geography</span>
+                            <span class="skill-tag">History</span>
+                            <span class="skill-tag">Civics</span>
+                            <span class="skill-tag">Bangla</span>
+                            <span class="skill-tag">English</span>
+                            <span class="skill-tag">Mathematics</span>
+                            <span class="skill-tag">General Science</span>
+                            <span class="skill-tag">Biology</span>
+                            <span class="skill-tag">Physics</span>
+                            <span class="skill-tag">Chemistry</span>
+                            <span class="skill-tag">Agriculture</span>
+                            <span class="skill-tag">Islamic Studies</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-category">
+                        <h4 class="skill-category-title"><i class="fas fa-tools me-2"></i>Teaching Competencies</h4>
+                        <div>
+                            <span class="skill-tag">Lesson Planning</span>
+                            <span class="skill-tag">Curriculum Development</span>
+                            <span class="skill-tag">Classroom Management</span>
+                            <span class="skill-tag">Student Assessment</span>
+                            <span class="skill-tag">Educational Technology</span>
+                            <span class="skill-tag">Interactive Learning</span>
+                            <span class="skill-tag">Critical Thinking</span>
+                            <span class="skill-tag">Problem Solving</span>
+                            <span class="skill-tag">Communication Skills</span>
+                            <span class="skill-tag">Student Mentorship</span>
+                            <span class="skill-tag">Parent Engagement</span>
+                            <span class="skill-tag">Team Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-category">
+                        <h4 class="skill-category-title"><i class="fas fa-laptop me-2"></i>Technical Skills</h4>
+                        <div>
+                            <span class="skill-tag">Microsoft Office</span>
+                            <span class="skill-tag">PowerPoint Presentations</span>
+                            <span class="skill-tag">Google Classroom</span>
+                            <span class="skill-tag">Zoom/Online Teaching</span>
+                            <span class="skill-tag">Educational Content Creation</span>
+                            <span class="skill-tag">Digital Assessment Tools</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-category">
+                        <h4 class="skill-category-title"><i class="fas fa-brain me-2"></i>Core Strengths</h4>
+                        <div>
+                            <span class="skill-tag">Multi-disciplinary Expertise</span>
+                            <span class="skill-tag">Research & Analysis</span>
+                            <span class="skill-tag">Patience & Empathy</span>
+                            <span class="skill-tag">Adaptability</span>
+                            <span class="skill-tag">Time Management</span>
+                            <span class="skill-tag">Leadership</span>
+                            <span class="skill-tag">Creative Teaching Methods</span>
+                            <span class="skill-tag">Student-Centered Approach</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section" style="background: var(--light-bg);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Key Achievements</h2>
+                <p class="section-subtitle">Highlights of my academic excellence</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+                        <h4 class="achievement-title">Perfect GPA 5.00</h4>
+                        <p class="text-muted">SSC Examination 2011</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4 class="achievement-title">Consistent Growth</h4>
+                        <p class="text-muted">Progressive academic improvement</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4 class="achievement-title">Master's Degree</h4>
+                        <p class="text-muted">Political Science - NU</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon"><i class="fas fa-book-reader"></i></div>
+                        <h4 class="achievement-title">Multi-disciplinary</h4>
+                        <p class="text-muted">Science, Business & Social Sciences</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">Get In Touch</h2>
+                <p class="section-subtitle text-white">Feel free to reach out for teaching opportunities</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info text-center">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h4 class="contact-title">Location</h4>
+                        <p class="contact-detail">Mojahar Mollah Sharak,Kalisonkorpur,Kushtia Bangladesh</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info text-center">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h4 class="contact-title">Email</h4>
+                        <p class="contact-detail">sharmin.akter.ku.94@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="contact-info text-center">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <h4 class="contact-title">Phone</h4>
+                        <p class="contact-detail">+8801318-494502</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <form id="contactForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control form-control-custom" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control form-control-custom" placeholder="Your Email" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control form-control-custom" placeholder="Subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control form-control-custom" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-custom btn-primary-custom">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links mb-3">
+                <a href="https://www.facebook.com/profile.php?id=100027120023097" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <p>&copy; 2025 Sharmin Akter. All rights reserved.</p>
+            <p class="mb-0">Dedicated Educator | Political Science Researcher</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarCollapse.classList.remove('show');
+                    }
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 30px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // Download CV function
+        function downloadCV() {
+            const cvContent = `
+═══════════════════════════════════════════════════════════════════════════════
+                              SHARMIN AKTER
+                 Dedicated Educator | Political Science Researcher
+═══════════════════════════════════════════════════════════════════════════════
+
+PERSONAL INFORMATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Email:           your.email@example.com
+Phone:           +880 XXX-XXXXXXX
+Location:        Kushtia, Bangladesh
+Date of Birth:   14/08/1996
+Languages:       Bangla (Native), English (Fluent)
+
+PROFESSIONAL SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Dedicated and passionate educator with a Master's degree in Political Science
+and a strong multidisciplinary academic background. Educational journey spans
+Science, Business Studies, and Social Sciences, enabling effective teaching of
+a wide range of subjects. Committed to creating engaging, inclusive learning
+environments that inspire students to reach their full potential.
+
+EDUCATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Master's in Political Science                                       2021-2022
+National University, Bangladesh | Kushtia Government College
+CGPA: 3.22 out of 4.00
+• Specialized in Political Thought, Governance, Bangladesh Politics, and 
+  Security Studies
+
+Bachelor of Social Science                                          2017-2019
+National University, Bangladesh | Kushtia Government College
+Progressive GPA: 2.96 → 3.07 → 3.14
+• Demonstrated consistent academic improvement throughout the program
+
+Higher Secondary Certificate (HSC) - Business Studies                   2013
+Board of Intermediate and Secondary Education, Jessore
+Kushtia Government College | GPA: 4.30 out of 5.00
+• Subjects: Accounting, Economics, Business Principles, Statistics
+
+Secondary School Certificate (SSC) - Science                             2011
+Board of Intermediate and Secondary Education, Jessore
+Kushtia Govt. Secondary Girls' School | Perfect GPA: 5.00 out of 5.00
+• Golden GPA - Excellence in all Science and core subjects
+
+SUBJECTS I CAN TEACH
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Social Sciences:     Social Science, Political Science, Geography, History,
+                     Civics
+Business Studies:    Business Studies, Accounting, Economics
+Sciences:            General Science, Biology, Physics, Chemistry, Agriculture
+Languages:           Bangla, English
+Mathematics:         Mathematics
+Religious Studies:   Islamic Studies
+
+TEACHING COMPETENCIES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Lesson Planning & Curriculum Development
+• Classroom Management & Student Assessment
+• Educational Technology & Interactive Learning
+• Critical Thinking & Problem Solving
+• Communication Skills & Student Mentorship
+• Parent Engagement & Team Collaboration
+
+TECHNICAL SKILLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Microsoft Office Suite (Word, Excel, PowerPoint)
+• Google Classroom & Online Teaching Platforms
+• Zoom & Virtual Classroom Management
+• Educational Content Creation
+• Digital Assessment Tools
+
+CORE STRENGTHS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Multi-disciplinary Expertise
+✓ Research & Analysis
+✓ Patience & Empathy
+✓ Adaptability & Flexibility
+✓ Time Management
+✓ Leadership
+✓ Creative Teaching Methods
+✓ Student-Centered Approach
+
+KEY ACHIEVEMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🏆 Perfect GPA 5.00 in SSC Examination 2011 (Science Group)
+📈 Consistent Academic Growth Throughout Educational Career
+🎓 Master's Degree in Political Science from National University
+📚 Multi-disciplinary Background: Science, Business & Social Sciences
+
+CAREER OBJECTIVE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Seeking a challenging teaching position where I can utilize my diverse
+educational background and teaching competencies to contribute to student
+success. Eager to foster a dynamic learning environment that promotes
+critical thinking, creativity, and academic excellence.
+
+═══════════════════════════════════════════════════════════════════════════════
+            `;
+
+            // Create a blob and download
+            const blob = new Blob([cvContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Sharmin_Akter_CV.txt';
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            // Show success message
+            alert('CV downloaded successfully!');
+        }
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.education-card, .achievement-card, .skill-category').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
